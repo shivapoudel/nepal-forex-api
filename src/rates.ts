@@ -19,7 +19,7 @@ export type Loader = (bank: Bank) => Promise<Loaded>;
 /** Thrown when a bank can't be read and there are no earlier rates to fall back on. */
 export class RatesUnavailable extends Error {
   constructor(bank: Bank, options?: { cause?: unknown }) {
-    const reason = options?.cause instanceof Error ? ` (${options.cause.message})` : "";
+    const reason = options?.cause instanceof Error ? `: ${options.cause.message}` : "";
     super(`No rates available from ${bank.name} right now${reason}.`, options);
     this.name = "RatesUnavailable";
   }
