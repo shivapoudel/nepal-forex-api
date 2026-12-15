@@ -56,4 +56,7 @@ Needs Node 24 or later. `pnpm dev` serves the API on <http://localhost:3000>.
 ## Deploy
 
 Import the repository in Vercel. It detects the Hono app exported from `src/index.ts`. `vercel.json` runs the function
-in Mumbai (`bom1`): NMB Bank's firewall refuses requests from Vercel's default US region.
+in Mumbai (`bom1`), the region closest to Nepal.
+
+NMB Bank's server doesn't accept connections from Vercel, so on Vercel `nmb` answers `503 rates_unavailable`. It works
+when the API runs in Nepal, e.g. with `pnpm dev`.
