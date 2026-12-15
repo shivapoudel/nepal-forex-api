@@ -1,18 +1,21 @@
 # AGENTS.md
 
-A [Hono](https://hono.dev) app deployed to Vercel. The Hono app is `src/index.ts` (default export); Vercel runs it as the function.
+A [Hono](https://hono.dev) API deployed to Vercel, serving exchange rates read live from Nepali banks. The Hono app is
+`src/index.ts` (default export); Vercel runs it as the function. Routes are in `src/routes.ts` and each bank's reader is
+in `src/banks/`.
 
 ## Run
 
-The commands below are written for npm. If the project has a `pnpm-lock.yaml`, `yarn.lock`, or `bun.lock`, use that package manager instead.
+Use pnpm. Node 24 or later runs the TypeScript sources directly.
 
-- `npm install`
-- `vc dev` starts the local server (needs the Vercel CLI). It is for humans; do not start it to check your work.
-- `vc deploy` deploys.
+- `pnpm install`
+- `pnpm test` runs the tests and `pnpm typecheck` checks types. Run both after a change.
+- `pnpm dev` starts the local server. It is for humans; do not start it to check your work.
 
 ## Hono CLI
 
-Run `npx hono --help` first, and use the CLI instead of a dev server.
+Run `pnpm exec hono --help` first, and use the CLI instead of a dev server, e.g. `pnpm exec hono request /v1/banks src/index.ts`.
+Requests read the banks live.
 
 ## Docs
 
