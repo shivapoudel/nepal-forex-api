@@ -56,5 +56,5 @@ test("shares one fetch between concurrent requests and throws with nothing to se
   const failing = createLoader(async () => {
     throw new Error("down");
   });
-  await assert.rejects(failing(bank), RatesUnavailable);
+  await assert.rejects(failing(bank), (error) => error instanceof RatesUnavailable && /\(down\)/.test(error.message));
 });
