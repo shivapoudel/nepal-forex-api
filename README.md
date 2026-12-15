@@ -55,4 +55,5 @@ Needs Node 24 or later. `pnpm dev` serves the API on <http://localhost:3000>.
 
 ## Deploy
 
-Import the repository in Vercel. It detects the Hono app exported from `src/index.ts`; no configuration is needed.
+Import the repository in Vercel. It detects the Hono app exported from `src/index.ts`. `vercel.json` runs the function
+in Mumbai (`bom1`): NMB Bank's firewall refuses requests from Vercel's default US region.
