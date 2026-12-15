@@ -1,14 +1,10 @@
-import { Hono } from 'hono'
+import type { Hono } from "hono";
+import { createApp } from "./routes.ts";
 
-const app = new Hono()
+/**
+ * Vercel's entry point: it uses the file that imports `hono` and is named `src/index.ts`. No other file at the top of
+ * `src` may be named `app` or `server`, or Vercel may pick it instead.
+ */
+const app: Hono = createApp();
 
-const welcomeStrings = [
-  'Hello Hono!',
-  'To learn more about Hono on Vercel, visit https://vercel.com/docs/frameworks/backend/hono'
-]
-
-app.get('/', (c) => {
-  return c.text(welcomeStrings.join('\n\n'))
-})
-
-export default app
+export default app;
