@@ -1,13 +1,25 @@
 {
-  "name": "hono",
+  "name": "nepal-forex-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buy and sell exchange rates from Nepali banks, as a Hono API on Vercel",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch src/dev.ts",
+    "start": "node src/dev.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
-    "hono": "^5.0.0"
+    "hono": "^5.0.3"
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
+    "@hono/node-server": "^2.1.12",
     "@types/node": "^26.1.1",
-    "tsx": "^4.23.0",
     "typescript": "^7.0.2"
   }
 }
