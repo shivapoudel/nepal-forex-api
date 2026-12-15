@@ -79,3 +79,10 @@ test("returns JSON errors", async () => {
   assert.equal(await code("/nope"), "404 not_found");
   assert.equal(await code("/v1/banks", undefined, "POST"), "405 method_not_allowed");
 });
+
+test("serves the docs page and OpenAPI description", async () => {
+  const page = await app().request("/");
+  assert.match(await page.text(), /\/v1\/banks\/laxmi\/rates/);
+  const spec = await call("/openapi.json");
+  assert.ok(spec.body.paths["/v1/rates"]);
+});

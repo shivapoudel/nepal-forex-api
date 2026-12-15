@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type { Context } from "hono";
 import { cors } from "hono/cors";
 import { BANKS } from "./banks/index.ts";
+import { docsPage, openApi } from "./docs.ts";
 import { createLoader, type Loaded, type Loader, RatesUnavailable } from "./rates.ts";
 import type { Bank } from "./types.ts";
 
@@ -40,6 +41,9 @@ export function createApp(load: Loader = createLoader()) {
     await next();
     c.header("X-Content-Type-Options", "nosniff");
   });
+
+  app.get("/", (c) => c.html(docsPage(new URL(c.req.url).origin)));
+  app.get("/openapi.json", (c) => c.json(openApi(new URL(c.req.url).origin)));
 
   app.get("/v1/banks", async (c) => {
     const all = await loadAll(load);
@@ -101,7 +105,7 @@ export function createApp(load: Loader = createLoader()) {
     return failure(c, 405, "method_not_allowed", "Only GET is supported.");
   });
 
-  app.notFound((c) => failure(c, 404, "not_found", "No such endpoint."));
+  app.notFound((c) => failure(c, 404, "not_found", "No such endpoint. See / for the documentation."));
 
   app.onError((error, c) => {
     console.error(error);
